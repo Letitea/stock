@@ -23,6 +23,11 @@
                 <mat-card-title>產業分佈</mat-card-title>
             </mat-card-header>
             <mat-card-content>
+                <div class="chart-container">
+                    <canvas baseChart [data]="pieChartData" [type]="pieChartType" [options]="pieChartOptions">
+                    </canvas>
+                </div>
+                <mat-divider></mat-divider>
                 <mat-list>
                     <mat-list-item *ngFor="let item of riskData.diversity">
                         <span matListItemTitle>{{item.category}}</span>

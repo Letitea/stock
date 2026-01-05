@@ -5,6 +5,7 @@ import { HistoryComponent } from './components/history/history.component';
 
 export const routes: Routes = [
     { path: '', component: PortfolioComponent },
+    { path: 'portfolio', component: PortfolioComponent },
     { path: 'risk', component: RiskComponent },
     { path: 'history', component: HistoryComponent }
 ];

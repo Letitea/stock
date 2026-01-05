@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { StockService, StockHolding } from '../../services/stock.service';
 import { StockFormComponent } from '../stock-form/stock-form.component';
 import { SellDialogComponent } from '../sell-dialog/sell-dialog.component';
+import { DividendDialogComponent } from '../dividend-dialog/dividend-dialog.component';
 
 @Component({
   selector: 'app-portfolio',
@@ -62,6 +63,20 @@ export class PortfolioComponent implements OnInit {
       data: stock
     });
 
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadPortfolio();
+      }
+    });
+  }
+
+  openDividendDialog(stock: StockHolding): void {
+    const dialogRef = this.dialog.open(DividendDialogComponent, {
+      width: '400px',
+      data: stock
+    });
+    // No need to reload portfolio usually as quantity/price doesn't change, but history does.
+    // But let's reload anyway to be safe/consistent.
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.loadPortfolio();

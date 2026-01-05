@@ -90,6 +90,10 @@ export class StockService {
     return this.http.post(`${this.apiUrl}/sell`, sellData);
   }
 
+  recordDividend(dividendData: { id: number, pricePerShare: number, date: string }): Observable<any> {
+    return this.http.post(`${this.apiUrl}/dividend`, dividendData);
+  }
+
   getHistory(): Observable<Transaction[]> {
     return this.http.get<Transaction[]>(`${this.apiUrl}/history`);
   }

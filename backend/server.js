@@ -129,6 +129,34 @@ app.post('/api/sell', async (req, res) => {
     }
 });
 
+// API: Record Dividend
+app.post('/api/dividend', async (req, res) => {
+    const { id, amount, date } = req.body;
+    // amount is total dividend or per share? Let's assume price per share and calculate total, OR just total amount. 
+    // Usually user receives a total check. But for tracking, maybe per share is good.
+    // Let's stick to "Per Share" to be consistent with stock prices, or let user input "Total Amount". 
+    // Decision: Per Share (Dividend) + Quantity = Total.
+    const { pricePerShare } = req.body;
+
+    try {
+        const holding = await db.get('SELECT * FROM holdings WHERE id = ?', [id]);
+        if (!holding) {
+            return res.status(404).json({ error: 'Holding not found' });
+        }
+
+        const total = pricePerShare * holding.quantity;
+
+        await db.run(
+            'INSERT INTO transactions (symbol, name, type, quantity, price, date, total, gain) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [holding.symbol, holding.name, 'DIVIDEND', holding.quantity, pricePerShare, date, total, total]
+        );
+
+        res.json({ message: 'Dividend recorded', total });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 // API: Get History
 app.get('/api/history', async (req, res) => {
     try {

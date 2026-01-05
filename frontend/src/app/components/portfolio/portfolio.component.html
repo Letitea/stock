@@ -72,6 +72,9 @@
         <button mat-icon-button color="accent" (click)="openSellDialog(element)" title="Sell (Realized)">
           <mat-icon>monetization_on</mat-icon>
         </button>
+        <button mat-icon-button (click)="openDividendDialog(element)" title="Record Dividend">
+          <mat-icon style="color: #4caf50;">savings</mat-icon>
+        </button>
         <button mat-icon-button color="warn" (click)="deleteStock(element.id)" title="Delete Record">
           <mat-icon>delete</mat-icon>
         </button>

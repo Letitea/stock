@@ -120,3 +120,9 @@ mat-card {
     color: #333;
     line-height: 1.5;
 }
+
+.chart-container {
+    display: block;
+    width: 60%;
+    margin: 0 auto 20px auto;
+}
