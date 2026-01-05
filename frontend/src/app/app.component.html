@@ -1,0 +1,11 @@
+<mat-toolbar color="primary">
+  <span>Stock Tracker</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/portfolio" routerLinkActive="active-link">Portfolio</a>
+  <a mat-button routerLink="/risk" routerLinkActive="active-link">Risk Analysis</a>
+  <a mat-button routerLink="/history" routerLinkActive="active-link">History</a>
+</mat-toolbar>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>

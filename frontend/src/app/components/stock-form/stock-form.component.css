@@ -1,0 +1,10 @@
+.stock-form {
+    display: flex;
+    flex-direction: column;
+    min-width: 300px;
+    padding-top: 10px;
+}
+
+mat-form-field {
+    margin-bottom: 10px;
+}

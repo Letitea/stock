@@ -1,0 +1,104 @@
+<div class="risk-container" *ngIf="riskData">
+    <h2>Risk Analysis</h2>
+
+    <div class="cards-layout">
+        <mat-card class="comprehensive-card">
+            <mat-card-header>
+                <mat-card-title>綜合風險評估</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <p class="analysis-text">{{riskData.comprehensiveAnalysis}}</p>
+
+                <h3 class="volatility-title">波動性:
+                    <span
+                        [ngClass]="{'high-risk': riskData.volatility.includes('高'), 'moderate-risk': riskData.volatility.includes('中'), 'low-risk': riskData.volatility.includes('低')}">
+                        {{riskData.volatility}}
+                    </span>
+                </h3>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="sector-card">
+            <mat-card-header>
+                <mat-card-title>產業分佈</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <mat-list>
+                    <mat-list-item *ngFor="let item of riskData.diversity">
+                        <span matListItemTitle>{{item.category}}</span>
+                        <div matListItemLine class="sector-bar-container">
+                            <mat-progress-bar mode="determinate" [value]="item.percentage"></mat-progress-bar>
+                            <span class="percentage-text">{{item.percentage}}%</span>
+                        </div>
+                    </mat-list-item>
+                </mat-list>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <h3>個股詳細情報</h3>
+    <div class="cards-layout">
+        <mat-card *ngFor="let risk of riskData.individualRisks" class="individual-card">
+            <mat-card-header>
+                <mat-card-title>{{risk.symbol}} <span class="stock-name"
+                        *ngIf="risk.name">{{risk.name}}</span></mat-card-title>
+                <mat-card-subtitle>
+                    <mat-chip-set>
+                        <mat-chip *ngFor="let attr of risk.attributes" class="small-chip">{{attr}}</mat-chip>
+                    </mat-chip-set>
+                </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="risk-section">
+                    <strong>風險評估 (等級: {{risk.riskLevel}}):</strong>
+                    <p>{{risk.description}}</p>
+                </div>
+
+                <div class="trend-section" *ngIf="risk.trend">
+                    <strong>趨勢分析:</strong>
+                    <p>
+                        <span
+                            [ngClass]="{'trend-up': risk.trend.direction === '看多', 'trend-down': risk.trend.direction === '看空'}">
+                            {{risk.trend.direction}}
+                        </span> - {{risk.trend.reason}}
+                    </p>
+                </div>
+
+                <div *ngIf="risk.composition" class="composition-section">
+                    <strong>成分股 (前幾大):</strong>
+                    <p>{{risk.composition}}</p>
+                </div>
+
+                <mat-divider *ngIf="risk.news.length > 0"></mat-divider>
+
+                <div *ngIf="risk.news.length > 0" class="news-section">
+                    <strong>相關新聞:</strong>
+                    <ul class="news-list">
+                        <li *ngFor="let news of risk.news">
+                            <span class="news-date">{{news.date}}</span> {{news.title}}
+                        </li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div *ngIf="riskData.recommendations && riskData.recommendations.length > 0">
+        <h3>投資建議 (基於您的持倉補強)</h3>
+        <div class="cards-layout">
+            <mat-card *ngFor="let rec of riskData.recommendations" class="recommendation-card">
+                <mat-card-header>
+                    <mat-card-title>{{rec.symbol}} {{rec.name}}</mat-card-title>
+                    <mat-card-subtitle>{{rec.sector}} | 參考價: {{rec.price}}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p class="recommendation-reason">{{rec.reason}}</p>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="!riskData">
+    Loading Analysis...
+</div>
